@@ -1,13 +1,13 @@
-import { isDue, strength } from "./srs";
-import type { SrsState } from "./types";
+import { isDue, strength } from './srs';
+import type { SrsState } from './types';
 
 export type Mastery = 0 | 1 | 2 | 3;
 
 export const MASTERY_LABELS: Record<Mastery, string> = {
-  0: "New",
-  1: "Learning",
-  2: "Familiar",
-  3: "Solid",
+  0: 'New',
+  1: 'Learning',
+  2: 'Familiar',
+  3: 'Solid',
 };
 
 export interface MasteryCounts {

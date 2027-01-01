@@ -48,6 +48,10 @@ describe('levelStats', () => {
     expect(n4.lessons).toBe(8);
     expect(n4.kanji).toBeGreaterThan(30);
     expect(n4.kanjiTarget).toBeGreaterThan(n5.kanjiTarget);
-    expect(levelStats('N1', emptyProgress())).toMatchObject({ units: 0, items: 0, started: 0 });
+    expect(levelStats('N1', emptyProgress())).toMatchObject({
+      units: 0,
+      items: 0,
+      started: 0,
+    });
   });
 });

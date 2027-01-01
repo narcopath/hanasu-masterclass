@@ -1,6 +1,12 @@
 import type { DayActivity, Grade } from './types';
 
-export const EMPTY_DAY: DayActivity = { reviews: 0, fresh: 0, lessons: 0, practice: 0, xp: 0 };
+export const EMPTY_DAY: DayActivity = {
+  reviews: 0,
+  fresh: 0,
+  lessons: 0,
+  practice: 0,
+  xp: 0,
+};
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -28,7 +34,11 @@ export const XP_DIALOGUE_CLEAR = 3;
 export const XP_QUIZ_ATTEMPT = 1;
 
 /** Level L begins at 50 * L * (L - 1) XP: 0, 100, 300, 600, 1000 and so on. */
-export function levelFor(xp: number): { level: number; into: number; span: number } {
+export function levelFor(xp: number): {
+  level: number;
+  into: number;
+  span: number;
+} {
   const total = Math.max(0, xp);
   const level = Math.max(1, Math.floor((1 + Math.sqrt(1 + total / 12.5)) / 2));
   const floor = 50 * level * (level - 1);
@@ -113,7 +123,12 @@ export function heatmap(
       const key = dayKey(cell.getTime());
       const day = activity[key];
       const count = day ? day.reviews + day.practice + day.lessons : 0;
-      column.push({ key, count, level: heatLevel(count), future: key > todayKey });
+      column.push({
+        key,
+        count,
+        level: heatLevel(count),
+        future: key > todayKey,
+      });
     }
     columns.push(column);
   }

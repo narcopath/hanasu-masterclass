@@ -21,7 +21,12 @@ describe('scoreExam', () => {
 
   it('passes when overall and every section clear the bar', () => {
     const s = scoreExam(paper, [0, 0, 0, 0, 0]);
-    expect(s).toMatchObject({ correct: 5, total: 5, passed: true, unanswered: 0 });
+    expect(s).toMatchObject({
+      correct: 5,
+      total: 5,
+      passed: true,
+      unanswered: 0,
+    });
     expect(verdict(s)).toMatch(/^Pass/);
   });
 

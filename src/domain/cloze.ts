@@ -32,12 +32,24 @@ function occurrences(text: string, needle: string): number[] {
 
 export function sentencesFrom(
   phrases: readonly Phrase[],
-  examples: readonly { id: string; unit: string; jp: string; kana: string; en: string }[],
+  examples: readonly {
+    id: string;
+    unit: string;
+    jp: string;
+    kana: string;
+    en: string;
+  }[],
 ): Sentence[] {
   const seen = new Set<string>();
   const out: Sentence[] = [];
   for (const s of [
-    ...phrases.map((p) => ({ id: p.id, unit: p.unit, jp: p.jp, kana: p.kana, en: p.en })),
+    ...phrases.map((p) => ({
+      id: p.id,
+      unit: p.unit,
+      jp: p.jp,
+      kana: p.kana,
+      en: p.en,
+    })),
     ...examples,
   ]) {
     if (seen.has(s.jp)) continue;

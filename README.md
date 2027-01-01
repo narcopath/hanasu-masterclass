@@ -27,6 +27,12 @@ Hanasu is laid out like a kanji study app (units, tiles, strength bars) with the
 
 **Scope, stated plainly.** Hanasu teaches reading, writing and speaking together, organised by JLPT level. **N5 and N4 are written and usable.** N3, N2 and N1 are on the roadmap and shown as planned in the app. Nothing in the app pretends they exist. N1 alone is around 2,000 kanji and 10,000 words, so reaching it is a long content project, not a feature. The N4 course is a first pass and, like N5, has not had a native-speaker review. The JLPT publishes no official kanji or vocabulary lists, so level targets in the app are commonly cited estimates. See [docs/CURRICULUM.md](docs/CURRICULUM.md) for scope, the roadmap and how to extend it.
 
+## Masterclass and library
+
+The **Course** tab is the path to follow. The **Library** (under Learn) holds every JLPT level with stroke order, pitch accent and examples. The N3 to N1 grammar lessons, readings and exams are still not written; the course covers those stages with explanations, shadowing and outside material.
+
+The data in `public/data` has its own licences, which differ from the code's MIT licence. Keep [public/data/CREDITS.md](public/data/CREDITS.md) with any copy you publish or sell. To rebuild it, see the top of `tools/build-data.mjs`.
+
 ## Quick start
 
 You need [Node.js](https://nodejs.org) 20 or newer.

@@ -5,7 +5,12 @@ import { overview } from './app/stats';
 import { LicenseProvider, useAccess } from './app/license';
 import { ProgressProvider, useProgress } from './app/store';
 import { Link } from './ui/components';
+import { BuildPage } from './ui/Build';
+import { GuidePage } from './ui/Guide';
+import { AtlasHub, DeckPage, GlyphPage } from './ui/Atlas';
+import { CourseHub, ModulePage } from './ui/Course';
 import { KanaDojo } from './ui/Dojo';
+import { ResourcesPage } from './ui/Resources';
 import { GrammarPage } from './ui/Grammar';
 import { LogPage } from './ui/Log';
 import { PassagePage, ReadHub } from './ui/Read';
@@ -42,10 +47,15 @@ const LEARN: Route['name'][] = [
   'kana',
   'write',
   'grammar',
+  'guide',
+  'atlas',
+  'deck',
+  'glyph',
 ];
+const COURSE: Route['name'][] = ['course', 'module', 'resources'];
 const READ: Route['name'][] = ['read', 'passage'];
 const TEST: Route['name'][] = ['test', 'exam'];
-const SPEAK: Route['name'][] = ['speak', 'dialogue', 'dojo'];
+const SPEAK: Route['name'][] = ['speak', 'dialogue', 'dojo', 'build'];
 
 function Nav({ route }: { route: Route }) {
   const { data } = useProgress();
@@ -65,6 +75,10 @@ function Nav({ route }: { route: Route }) {
           <a href="#/" aria-current={cur(route.name === 'home')}>
             <Icon d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" />
             <span>Today</span>
+          </a>
+          <a href="#/course" aria-current={cur(COURSE.includes(route.name))}>
+            <Icon d="M3 8l9-4 9 4-9 4zM7 10.5V16c3 2.5 7 2.5 10 0v-5.5M21 8v6" />
+            <span>Course</span>
           </a>
           <a href="#/units" aria-current={cur(LEARN.includes(route.name))}>
             <Icon d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11" />
@@ -145,6 +159,20 @@ function Screen({ route }: { route: Route }) {
       return <Home />;
     case 'units':
       return <UnitList />;
+    case 'course':
+      return <CourseHub />;
+    case 'module':
+      return <ModulePage key={route.id} id={route.id} />;
+    case 'resources':
+      return <ResourcesPage />;
+    case 'atlas':
+      return <AtlasHub />;
+    case 'deck':
+      return (
+        <DeckPage key={`${route.type}-${route.level}`} level={route.level} type={route.type} />
+      );
+    case 'glyph':
+      return <GlyphPage level={route.level} char={route.char} />;
     case 'unit':
       return <UnitPage id={route.id} />;
     case 'kana':
@@ -181,6 +209,10 @@ function Screen({ route }: { route: Route }) {
       return <SettingsPage />;
     case 'pricing':
       return <PricingPage />;
+    case 'build':
+      return <BuildPage />;
+    case 'guide':
+      return <GuidePage />;
     case 'notfound':
       return (
         <main className="page">

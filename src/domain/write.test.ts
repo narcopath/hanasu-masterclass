@@ -19,7 +19,12 @@ const seeded = () => {
 
 describe('writeRound', () => {
   it('puts due items first, then new ones, then items that are not due', () => {
-    const srs = { a: state(NOW + 99999), b: state(NOW - 1), c: state(NOW - 5), d: state(NOW + 5) };
+    const srs = {
+      a: state(NOW + 99999),
+      b: state(NOW - 1),
+      c: state(NOW - 5),
+      d: state(NOW + 5),
+    };
     const ids = writeRound(pool, srs, NOW, 6, seeded()).map((i) => i.id);
     expect(ids.slice(0, 2).sort()).toEqual(['b', 'c']);
     expect(ids.slice(2, 4).sort()).toEqual(['e', 'f']);

@@ -58,7 +58,11 @@ describe('todayPlan', () => {
   });
 
   it('is never complete when there is nothing to count', () => {
-    const plan = todayPlan({ ...base, newAvailable: 0, lessonAvailable: false });
+    const plan = todayPlan({
+      ...base,
+      newAvailable: 0,
+      lessonAvailable: false,
+    });
     expect(plan.counted).toBe(1);
     expect(plan.complete).toBe(false);
   });

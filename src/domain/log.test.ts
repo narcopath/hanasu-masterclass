@@ -57,7 +57,11 @@ describe('bests', () => {
   });
 
   it('copes with an empty log', () => {
-    expect(bests({}, NOW)).toMatchObject({ bestDayXp: 0, bestDayKey: null, activeDays: 0 });
+    expect(bests({}, NOW)).toMatchObject({
+      bestDayXp: 0,
+      bestDayKey: null,
+      activeDays: 0,
+    });
   });
 });
 

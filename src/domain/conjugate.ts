@@ -210,20 +210,45 @@ const VERB_META: readonly { id: Key; label: string; use: string }[] = [
   },
   { id: 'masu', label: 'Polite', use: 'Polite present or future: 食べます.' },
   { id: 'mashita', label: 'Polite past', use: 'Polite past: 食べました.' },
-  { id: 'masen', label: 'Polite negative', use: 'Polite “do not”: 食べません.' },
-  { id: 'te', label: 'て-form', use: 'Requests, linking actions, ている and てもいい.' },
-  { id: 'nai', label: 'Negative', use: 'Plain “do not”; also ないでください and なければ.' },
+  {
+    id: 'masen',
+    label: 'Polite negative',
+    use: 'Polite “do not”: 食べません.',
+  },
+  {
+    id: 'te',
+    label: 'て-form',
+    use: 'Requests, linking actions, ている and てもいい.',
+  },
+  {
+    id: 'nai',
+    label: 'Negative',
+    use: 'Plain “do not”; also ないでください and なければ.',
+  },
   { id: 'nakatta', label: 'Past negative', use: 'Plain “did not”.' },
   { id: 'ta', label: 'Past', use: 'Plain past; also たことがある and たら.' },
   { id: 'potential', label: 'Potential', use: '“Can do”: 食べられる.' },
-  { id: 'volitional', label: 'Volitional', use: '“Let’s” and “I will”; also と思う for plans.' },
+  {
+    id: 'volitional',
+    label: 'Volitional',
+    use: '“Let’s” and “I will”; also と思う for plans.',
+  },
   { id: 'tai', label: 'Want to', use: '“I want to do”: 食べたい.' },
   { id: 'ba', label: 'Conditional ば', use: '“If” in general: 食べれば.' },
-  { id: 'tara', label: 'Conditional たら', use: '“If” or “when”, the everyday one: 食べたら.' },
+  {
+    id: 'tara',
+    label: 'Conditional たら',
+    use: '“If” or “when”, the everyday one: 食べたら.',
+  },
 ];
 
 function finish(forms: Record<Key, string>): FormRow[] {
-  return VERB_META.map((m) => ({ id: m.id, label: m.label, jp: forms[m.id], use: m.use }));
+  return VERB_META.map((m) => ({
+    id: m.id,
+    label: m.label,
+    jp: forms[m.id],
+    use: m.use,
+  }));
 }
 
 /** Returns every form for a verb, or an empty list when the word does not look like a verb. */
@@ -247,38 +272,93 @@ export function conjugateAdjective(word: string, type: AdjectiveType): FormRow[]
     // いい is the only i-adjective whose stem changes: いい becomes よ.
     const stem = w.endsWith('いい') ? `${w.slice(0, -2)}よ` : w.slice(0, -1);
     return [
-      { id: 'dictionary', label: 'Dictionary', jp: w, use: 'Plain present: 高い.' },
-      { id: 'polite', label: 'Polite', jp: `${w}です`, use: 'Polite present: 高いです.' },
-      { id: 'negative', label: 'Negative', jp: `${stem}くない`, use: 'Drop い, add くない.' },
-      { id: 'past', label: 'Past', jp: `${stem}かった`, use: 'Drop い, add かった.' },
+      {
+        id: 'dictionary',
+        label: 'Dictionary',
+        jp: w,
+        use: 'Plain present: 高い.',
+      },
+      {
+        id: 'polite',
+        label: 'Polite',
+        jp: `${w}です`,
+        use: 'Polite present: 高いです.',
+      },
+      {
+        id: 'negative',
+        label: 'Negative',
+        jp: `${stem}くない`,
+        use: 'Drop い, add くない.',
+      },
+      {
+        id: 'past',
+        label: 'Past',
+        jp: `${stem}かった`,
+        use: 'Drop い, add かった.',
+      },
       {
         id: 'pastNegative',
         label: 'Past negative',
         jp: `${stem}くなかった`,
         use: 'Drop い, add くなかった.',
       },
-      { id: 'te', label: 'て-form', use: 'Links descriptions: 高くて大きい.', jp: `${stem}くて` },
-      { id: 'adverb', label: 'Adverb', use: 'Describes a verb: 高く売る.', jp: `${stem}く` },
+      {
+        id: 'te',
+        label: 'て-form',
+        use: 'Links descriptions: 高くて大きい.',
+        jp: `${stem}くて`,
+      },
+      {
+        id: 'adverb',
+        label: 'Adverb',
+        use: 'Describes a verb: 高く売る.',
+        jp: `${stem}く`,
+      },
     ];
   }
   return [
-    { id: 'dictionary', label: 'Dictionary', jp: w, use: 'The stem on its own.' },
+    {
+      id: 'dictionary',
+      label: 'Dictionary',
+      jp: w,
+      use: 'The stem on its own.',
+    },
     { id: 'polite', label: 'Polite', jp: `${w}です`, use: 'Add です.' },
-    { id: 'attributive', label: 'Before a noun', jp: `${w}な`, use: 'Add な: きれいな花.' },
+    {
+      id: 'attributive',
+      label: 'Before a noun',
+      jp: `${w}な`,
+      use: 'Add な: きれいな花.',
+    },
     {
       id: 'negative',
       label: 'Negative',
       jp: `${w}じゃない`,
       use: 'Add じゃない (ではない, formally).',
     },
-    { id: 'past', label: 'Past', jp: `${w}だった`, use: 'Add だった (でした, politely).' },
+    {
+      id: 'past',
+      label: 'Past',
+      jp: `${w}だった`,
+      use: 'Add だった (でした, politely).',
+    },
     {
       id: 'pastNegative',
       label: 'Past negative',
       jp: `${w}じゃなかった`,
       use: 'Add じゃなかった.',
     },
-    { id: 'te', label: 'て-form', jp: `${w}で`, use: 'Links descriptions: 静かできれい.' },
-    { id: 'adverb', label: 'Adverb', jp: `${w}に`, use: 'Add に: きれいに書く.' },
+    {
+      id: 'te',
+      label: 'て-form',
+      jp: `${w}で`,
+      use: 'Links descriptions: 静かできれい.',
+    },
+    {
+      id: 'adverb',
+      label: 'Adverb',
+      jp: `${w}に`,
+      use: 'Add に: きれいに書く.',
+    },
   ];
 }

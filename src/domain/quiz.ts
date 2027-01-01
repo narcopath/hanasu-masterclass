@@ -32,13 +32,37 @@ export interface Scope {
 
 type Random = () => number;
 
-export const QUIZ_KINDS: readonly { id: QuizKind; label: string; hint: string }[] = [
-  { id: 'vocab', label: 'Words', hint: 'Meaning, reading and the right word for a meaning' },
+export const QUIZ_KINDS: readonly {
+  id: QuizKind;
+  label: string;
+  hint: string;
+}[] = [
+  {
+    id: 'vocab',
+    label: 'Words',
+    hint: 'Meaning, reading and the right word for a meaning',
+  },
   { id: 'kanji', label: 'Kanji', hint: 'What a kanji means' },
-  { id: 'cloze', label: 'Fill the word', hint: 'Complete a sentence, with clues if you need them' },
-  { id: 'particle', label: 'Particles', hint: 'は, が, を, に, で and the rest' },
-  { id: 'grammar', label: 'Grammar', hint: 'Questions from the grammar lessons' },
-  { id: 'listening', label: 'Listening', hint: 'Hear a phrase and pick its meaning' },
+  {
+    id: 'cloze',
+    label: 'Fill the word',
+    hint: 'Complete a sentence, with clues if you need them',
+  },
+  {
+    id: 'particle',
+    label: 'Particles',
+    hint: 'は, が, を, に, で and the rest',
+  },
+  {
+    id: 'grammar',
+    label: 'Grammar',
+    hint: 'Questions from the grammar lessons',
+  },
+  {
+    id: 'listening',
+    label: 'Listening',
+    hint: 'Hear a phrase and pick its meaning',
+  },
   { id: 'reading', label: 'Reading', hint: 'Questions about short passages' },
 ];
 
@@ -83,7 +107,16 @@ function make(
 ): Question | null {
   if (wrong.length < 3) return null;
   const { choices, answer } = shuffleChoices([right, ...wrong], random);
-  return { id, section: SECTION_OF[kind], kind, prompt, choices, answer, explanation, ...extra };
+  return {
+    id,
+    section: SECTION_OF[kind],
+    kind,
+    prompt,
+    choices,
+    answer,
+    explanation,
+    ...extra,
+  };
 }
 
 function vocabQuestions(bank: Bank, scope: Scope, random: Random): Question[] {

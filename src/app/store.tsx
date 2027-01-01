@@ -16,8 +16,11 @@ import {
   recordLesson,
   recordQuiz,
   reviewItem,
+  toggleTask,
   updateSettings,
 } from '../domain/progress';
+import { logAnswers } from '../domain/mistakes';
+import type { Answer } from '../domain/mistakes';
 import type { ExamResult, Grade, ProgressData, Settings } from '../domain/types';
 import { loadProgress, saveProgress } from '../services/storage';
 
@@ -32,6 +35,8 @@ interface ProgressContext {
   finishQuiz(correct: number): void;
   finishExam(id: string, result: Omit<ExamResult, 'at'>): void;
   setSettings(patch: Partial<Settings>): void;
+  toggleTask(key: string): void;
+  logAnswers(answers: readonly Answer[]): void;
   replaceAll(data: ProgressData): void;
   reset(): void;
 }
@@ -82,6 +87,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     (patch: Partial<Settings>) => setData((d) => updateSettings(d, patch)),
     [],
   );
+  const tick = useCallback((key: string) => setData((d) => toggleTask(d, key, Date.now())), []);
+  const logMissed = useCallback(
+    (answers: readonly Answer[]) => setData((d) => logAnswers(d, answers, Date.now())),
+    [],
+  );
   const replaceAll = useCallback((next: ProgressData) => setData(next), []);
   const reset = useCallback(() => setData(emptyProgress()), []);
 
@@ -96,6 +106,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       finishQuiz,
       finishExam,
       setSettings,
+      toggleTask: tick,
+      logAnswers: logMissed,
       replaceAll,
       reset,
     }),
@@ -109,6 +121,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       finishQuiz,
       finishExam,
       setSettings,
+      tick,
+      logMissed,
       replaceAll,
       reset,
     ],

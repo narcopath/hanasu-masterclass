@@ -102,9 +102,14 @@ describe('role-plays', () => {
     }
 
     expect(
-      screen.getByRole('heading', { name: `${youLines} of ${youLines} lines clear` }),
+      screen.getByRole('heading', {
+        name: `${youLines} of ${youLines} lines clear`,
+      }),
     ).toBeInTheDocument();
-    expect(stored().dialogues?.[dialogue.id]).toMatchObject({ runs: 1, bestClear: youLines });
+    expect(stored().dialogues?.[dialogue.id]).toMatchObject({
+      runs: 1,
+      bestClear: youLines,
+    });
     expect(today()?.practice).toBe(1);
   });
 
@@ -265,11 +270,15 @@ describe('program and levels', () => {
     render(<App />);
     expect(screen.getByRole('heading', { level: 1, name: 'Program' })).toBeInTheDocument();
     for (const level of ['N5', 'N4']) {
-      const section = screen.getByRole('region', { name: new RegExp(`^${level} `) });
+      const section = screen.getByRole('region', {
+        name: new RegExp(`^${level} `),
+      });
       expect(within(section).getAllByRole('link').length).toBeGreaterThan(0);
     }
     for (const level of ['N3', 'N2', 'N1']) {
-      const section = screen.getByRole('region', { name: new RegExp(`^${level} `) });
+      const section = screen.getByRole('region', {
+        name: new RegExp(`^${level} `),
+      });
       expect(within(section).getByText('Planned')).toBeInTheDocument();
       expect(within(section).queryByRole('link')).not.toBeInTheDocument();
     }

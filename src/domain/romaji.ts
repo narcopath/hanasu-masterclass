@@ -55,7 +55,13 @@ export function toRomaji(input: string): string {
   return out;
 }
 
-const MACRONS: Record<string, string> = { ā: 'a', ī: 'i', ū: 'u', ē: 'e', ō: 'o' };
+const MACRONS: Record<string, string> = {
+  ā: 'a',
+  ī: 'i',
+  ū: 'u',
+  ē: 'e',
+  ō: 'o',
+};
 
 /**
  * Reduce romaji to a form where legitimate spelling variants compare equal. Spaces, hyphens,

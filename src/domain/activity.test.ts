@@ -48,12 +48,20 @@ describe('streak', () => {
       [shiftDay(NOW, 1)]: day(1),
       [shiftDay(NOW, 2)]: day(9),
     };
-    expect(streak(a, NOW)).toEqual({ current: 3, longest: 3, activeToday: true });
+    expect(streak(a, NOW)).toEqual({
+      current: 3,
+      longest: 3,
+      activeToday: true,
+    });
   });
 
   it('keeps the streak alive through today until the day is over', () => {
     const a = { [shiftDay(NOW, 1)]: day(2), [shiftDay(NOW, 2)]: day(2) };
-    expect(streak(a, NOW)).toEqual({ current: 2, longest: 2, activeToday: false });
+    expect(streak(a, NOW)).toEqual({
+      current: 2,
+      longest: 2,
+      activeToday: false,
+    });
   });
 
   it('resets after a missed day but remembers the longest run', () => {
@@ -63,12 +71,20 @@ describe('streak', () => {
       [shiftDay(NOW, 6)]: day(2),
       [shiftDay(NOW, 7)]: day(2),
     };
-    expect(streak(a, NOW)).toEqual({ current: 0, longest: 3, activeToday: false });
+    expect(streak(a, NOW)).toEqual({
+      current: 0,
+      longest: 3,
+      activeToday: false,
+    });
   });
 
   it('ignores days with no activity', () => {
     expect(streak({ [shiftDay(NOW, 0)]: day(0) }, NOW).current).toBe(0);
-    expect(streak({}, NOW)).toEqual({ current: 0, longest: 0, activeToday: false });
+    expect(streak({}, NOW)).toEqual({
+      current: 0,
+      longest: 0,
+      activeToday: false,
+    });
   });
 });
 
@@ -130,7 +146,12 @@ describe('progress v2 reducers', () => {
     let d = recordGame(emptyProgress(), 8, 10, NOW);
     expect(d.activity['2026-12-18']).toMatchObject({ practice: 1, xp: 16 });
     d = recordDialogue(d, 'dlg1', 2, 3, NOW);
-    expect(d.dialogues.dlg1).toEqual({ runs: 1, bestClear: 2, total: 3, at: NOW });
+    expect(d.dialogues.dlg1).toEqual({
+      runs: 1,
+      bestClear: 2,
+      total: 3,
+      at: NOW,
+    });
     d = recordDialogue(d, 'dlg1', 1, 3, NOW + 1);
     expect(d.dialogues.dlg1).toMatchObject({ runs: 2, bestClear: 2 });
     expect(streak(d.activity, NOW).current).toBe(1);
@@ -145,13 +166,20 @@ describe('progress v2 reducers', () => {
 
   it('merges activity day by day, taking the larger counts', () => {
     const a = { ...emptyProgress(), activity: { '2026-12-17': day(4) } };
-    const b = { ...emptyProgress(), activity: { '2026-12-17': day(9), '2026-12-16': day(1) } };
+    const b = {
+      ...emptyProgress(),
+      activity: { '2026-12-17': day(9), '2026-12-16': day(1) },
+    };
     const m = mergeProgress(a, b);
     expect(m.activity['2026-12-17']?.reviews).toBe(9);
     expect(m.activity['2026-12-16']?.reviews).toBe(1);
   });
 
   it('starts with sensible default settings', () => {
-    expect(DEFAULT_SETTINGS).toMatchObject({ theme: 'system', dailyGoal: 20, newPerSession: 5 });
+    expect(DEFAULT_SETTINGS).toMatchObject({
+      theme: 'system',
+      dailyGoal: 20,
+      newPerSession: 5,
+    });
   });
 });

@@ -185,7 +185,10 @@ export function KanaDojo() {
   const [level, setLevel] = useState<DojoLevel>('basic');
   const [timed, setTimed] = useState(true);
   const [round, setRound] = useState<DojoQuestion[] | null>(null);
-  const [result, setResult] = useState<{ correct: number; missed: DojoQuestion[] } | null>(null);
+  const [result, setResult] = useState<{
+    correct: number;
+    missed: DojoQuestion[];
+  } | null>(null);
 
   const start = () => {
     setResult(null);

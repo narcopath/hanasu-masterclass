@@ -1,4 +1,5 @@
 import { GRAMMAR, ITEMS, KANJI, UNITS, VOCAB, levelInfo, unitOrder } from '../content';
+import { libraryLevel } from '../domain/library';
 import { PASS_MARK } from '../domain/progress';
 import { isDue, strength } from '../domain/srs';
 import type { GrammarLesson, Level, ProgressData } from '../domain/types';
@@ -12,7 +13,10 @@ export interface UnitStats {
 
 export function unitStats(unitId: string, data: ProgressData): UnitStats {
   const items = ITEMS.filter((i) => i.unit === unitId);
-  return { total: items.length, started: items.filter((i) => data.srs[i.id]).length };
+  return {
+    total: items.length,
+    started: items.filter((i) => data.srs[i.id]).length,
+  };
 }
 
 export interface LevelStats {
@@ -59,7 +63,10 @@ export function overview(data: ProgressData, now: number): Overview {
   return {
     total: ITEMS.length,
     started: states.length,
-    due: states.filter((s) => isDue(s, now)).length,
+    // Library cards (lk:, lv:) live outside ITEMS but are reviewed in the same queue.
+    due:
+      states.filter((s) => isDue(s, now)).length +
+      Object.entries(data.srs).filter(([id, s]) => libraryLevel(id) && isDue(s, now)).length,
     solid: states.filter((s) => strength(s) === 3).length,
     lessonsPassed: GRAMMAR.filter((g) => lessonPassed(g.id, data)).length,
   };

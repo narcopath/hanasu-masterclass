@@ -57,7 +57,13 @@ describe('license keys', () => {
     const [prefix, , sig] = token.split('.') as [string, string, string];
     const forged = encode(
       new TextEncoder().encode(
-        JSON.stringify({ v: 1, id: 'HN-evil', plan: 'pro', issued: NOW, expires: null }),
+        JSON.stringify({
+          v: 1,
+          id: 'HN-evil',
+          plan: 'pro',
+          issued: NOW,
+          expires: null,
+        }),
       ),
     );
     expect(await verifyLicense(`${prefix}.${forged}.${sig}`, pair.publicJwk, NOW)).toEqual({

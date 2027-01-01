@@ -34,6 +34,8 @@ export function emptyProgress(): ProgressData {
     lessons: {},
     dialogues: {},
     exams: {},
+    mistakes: {},
+    course: {},
     activity: {},
     settings: { ...DEFAULT_SETTINGS },
   };
@@ -89,7 +91,10 @@ export function recordLesson(
   const firstPass = passed(correct, total) && !(prev && passed(prev.correct, prev.total));
   return {
     ...data,
-    lessons: { ...data.lessons, [lessonId]: better ? { correct, total, at: now } : prev },
+    lessons: {
+      ...data.lessons,
+      [lessonId]: better ? { correct, total, at: now } : prev,
+    },
     activity: touchDay(data, now, {
       lessons: 1,
       xp: firstPass ? XP_LESSON_PASS + XP_PER_CORRECT * correct : 0,
@@ -105,7 +110,10 @@ export function recordGame(
 ): ProgressData {
   return {
     ...data,
-    activity: touchDay(data, now, { practice: 1, xp: correct * XP_PER_GAME_ANSWER }),
+    activity: touchDay(data, now, {
+      practice: 1,
+      xp: correct * XP_PER_GAME_ANSWER,
+    }),
   };
 }
 
@@ -137,7 +145,9 @@ export function recordDialogue(
 export function recordQuiz(data: ProgressData, correct: number, now: number): ProgressData {
   return {
     ...data,
-    activity: touchDay(data, now, { xp: XP_QUIZ_ATTEMPT + correct * XP_PER_GAME_ANSWER }),
+    activity: touchDay(data, now, {
+      xp: XP_QUIZ_ATTEMPT + correct * XP_PER_GAME_ANSWER,
+    }),
   };
 }
 
@@ -152,8 +162,17 @@ export function recordExam(
   return {
     ...data,
     exams: { ...data.exams, [examId]: history },
-    activity: touchDay(data, now, { xp: XP_QUIZ_ATTEMPT + result.correct * XP_PER_GAME_ANSWER }),
+    activity: touchDay(data, now, {
+      xp: XP_QUIZ_ATTEMPT + result.correct * XP_PER_GAME_ANSWER,
+    }),
   };
+}
+
+export function toggleTask(data: ProgressData, key: string, now: number): ProgressData {
+  const course = { ...data.course };
+  if (course[key] === undefined) course[key] = now;
+  else delete course[key];
+  return { ...data, course };
 }
 
 export function updateSettings(data: ProgressData, patch: Partial<Settings>): ProgressData {
@@ -203,5 +222,11 @@ export function mergeProgress(a: ProgressData, b: ProgressData): ProgressData {
     for (const r of [...(exams[id] ?? []), ...theirs]) merged.set(r.at, r);
     exams[id] = [...merged.values()].sort((x, y) => y.at - x.at).slice(0, EXAM_HISTORY);
   }
-  return { ...a, srs, lessons, dialogues, exams, activity };
+  const mistakes = { ...a.mistakes };
+  for (const [id, theirs] of Object.entries(b.mistakes)) {
+    const mine = mistakes[id];
+    if (!mine || theirs.updatedAt > mine.updatedAt) mistakes[id] = theirs;
+  }
+  const course = { ...b.course, ...a.course };
+  return { ...a, srs, lessons, dialogues, exams, mistakes, course, activity };
 }

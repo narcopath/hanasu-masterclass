@@ -13,7 +13,11 @@ let goodKey: string;
 
 beforeAll(async () => {
   const pair = await generateKeyPair();
-  config = { ...PRODUCT, licensePublicKey: pair.publicJwk, checkoutUrl: 'https://example.com/buy' };
+  config = {
+    ...PRODUCT,
+    licensePublicKey: pair.publicJwk,
+    checkoutUrl: 'https://example.com/buy',
+  };
   goodKey = await signLicense(
     { id: 'HN-test', issued: Date.now() - 1000, expires: null, name: 'Tester' },
     pair.privateJwk,

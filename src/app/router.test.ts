@@ -8,25 +8,40 @@ describe('router', () => {
     expect(parseHash('#/')).toEqual({ name: 'home' });
     expect(parseHash('#/units')).toEqual({ name: 'units' });
     expect(parseHash('#/unit/food')).toEqual({ name: 'unit', id: 'food' });
-    expect(parseHash('#/kana/katakana')).toEqual({ name: 'kana', script: 'katakana' });
+    expect(parseHash('#/kana/katakana')).toEqual({
+      name: 'kana',
+      script: 'katakana',
+    });
     expect(parseHash('#/kana')).toEqual({ name: 'kana', script: 'hiragana' });
-    expect(parseHash('#/library/kanji')).toEqual({ name: 'library', kind: 'kanji' });
+    expect(parseHash('#/library/kanji')).toEqual({
+      name: 'library',
+      kind: 'kanji',
+    });
     expect(parseHash('#/library/nope')).toEqual({ name: 'notfound' });
     expect(parseHash('#/review')).toEqual({ name: 'review' });
     expect(parseHash('#/settings')).toEqual({ name: 'settings' });
     expect(parseHash('#/pricing')).toEqual({ name: 'pricing' });
     expect(parseHash('#/speak')).toEqual({ name: 'speak' });
     expect(parseHash('#/write')).toEqual({ name: 'write' });
-    expect(parseHash('#/dialogue/dlg-food')).toEqual({ name: 'dialogue', id: 'dlg-food' });
+    expect(parseHash('#/dialogue/dlg-food')).toEqual({
+      name: 'dialogue',
+      id: 'dlg-food',
+    });
     expect(parseHash('#/dialogue')).toEqual({ name: 'notfound' });
     expect(parseHash('#/dojo')).toEqual({ name: 'dojo' });
     expect(parseHash('#/log')).toEqual({ name: 'log' });
     expect(parseHash('#/grammar')).toEqual({ name: 'grammar' });
     expect(parseHash('#/read')).toEqual({ name: 'read' });
-    expect(parseHash('#/passage/read-day')).toEqual({ name: 'passage', id: 'read-day' });
+    expect(parseHash('#/passage/read-day')).toEqual({
+      name: 'passage',
+      id: 'read-day',
+    });
     expect(parseHash('#/passage')).toEqual({ name: 'notfound' });
     expect(parseHash('#/test')).toEqual({ name: 'test' });
-    expect(parseHash('#/exam/exam-n4')).toEqual({ name: 'exam', id: 'exam-n4' });
+    expect(parseHash('#/exam/exam-n4')).toEqual({
+      name: 'exam',
+      id: 'exam-n4',
+    });
     expect(parseHash('#/exam')).toEqual({ name: 'notfound' });
     expect(parseHash('#/wat')).toEqual({ name: 'notfound' });
     expect(parseHash('#/lesson')).toEqual({ name: 'notfound' });

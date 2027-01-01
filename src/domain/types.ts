@@ -170,6 +170,15 @@ export interface ExamResult {
   passed: boolean;
 }
 
+/** A question answered wrongly, kept until it has been answered right twice in a row. */
+export interface Mistake {
+  question: Question;
+  misses: number;
+  /** Correct answers since the last miss. */
+  fixed: number;
+  updatedAt: number;
+}
+
 export interface ProgressData {
   version: 3;
   srs: Record<string, SrsState>;
@@ -177,6 +186,10 @@ export interface ProgressData {
   dialogues: Record<string, DialogueResult>;
   /** Practice exam sittings by exam id, newest first, at most EXAM_HISTORY each. */
   exams: Record<string, ExamResult[]>;
+  /** The mistake notebook, by question id. */
+  mistakes: Record<string, Mistake>;
+  /** Masterclass tasks the learner has ticked: task key to the time it was ticked. */
+  course: Record<string, number>;
   /** Keyed by local date, YYYY-MM-DD. */
   activity: Record<string, DayActivity>;
   settings: Settings;

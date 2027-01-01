@@ -2,6 +2,8 @@ import { DEFAULT_SETTINGS, EXAM_HISTORY, emptyProgress } from '../domain/progres
 import type {
   DayActivity,
   DialogueResult,
+  Mistake,
+  Question,
   ExamResult,
   LessonResult,
   ProgressData,
@@ -89,6 +91,26 @@ function parseExam(v: unknown): ExamResult | null {
   return { at: v.at, correct, total, sections, passed: v.passed };
 }
 
+function parseMistake(v: unknown): Mistake | null {
+  if (!isRecord(v) || !isRecord(v.question)) return null;
+  const q = v.question;
+  const misses = count(v.misses);
+  const fixed = count(v.fixed);
+  if (misses === null || fixed === null || !isNum(v.updatedAt)) return null;
+  const strings = [q.id, q.prompt, q.explanation, q.kind];
+  if (!strings.every((s) => typeof s === 'string')) return null;
+  if (!SECTIONS.includes(q.section as SectionId)) return null;
+  const { choices, answer } = q;
+  if (!Array.isArray(choices) || !choices.every((c) => typeof c === 'string')) return null;
+  if (!isNum(answer) || choices[answer] === undefined) return null;
+  return {
+    question: q as unknown as Question,
+    misses,
+    fixed,
+    updatedAt: v.updatedAt,
+  };
+}
+
 function parseSettings(v: unknown): Settings {
   const out: Settings = { ...DEFAULT_SETTINGS };
   if (!isRecord(v)) return out;
@@ -137,6 +159,17 @@ export function parseProgress(raw: unknown): ProgressData | null {
         .sort((a, b) => b.at - a.at)
         .slice(0, EXAM_HISTORY);
       if (results.length > 0) data.exams[id] = results;
+    }
+  }
+  if (isRecord(raw.mistakes)) {
+    for (const [id, value] of Object.entries(raw.mistakes)) {
+      const mistake = parseMistake(value);
+      if (mistake) data.mistakes[id] = mistake;
+    }
+  }
+  if (isRecord(raw.course)) {
+    for (const [key, at] of Object.entries(raw.course)) {
+      if (isNum(at)) data.course[key] = at;
     }
   }
   if (isRecord(raw.activity)) {

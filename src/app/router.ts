@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { asLevelKey } from '../domain/library';
+import type { LevelKey } from '../domain/library';
 import type { ItemKind } from '../domain/types';
 
 export type Route =
@@ -22,6 +24,14 @@ export type Route =
   | { name: 'exam'; id: string }
   | { name: 'settings' }
   | { name: 'pricing' }
+  | { name: 'build' }
+  | { name: 'guide' }
+  | { name: 'course' }
+  | { name: 'module'; id: string }
+  | { name: 'resources' }
+  | { name: 'atlas' }
+  | { name: 'deck'; type: 'kanji' | 'words'; level: LevelKey }
+  | { name: 'glyph'; level: LevelKey; char: string }
   | { name: 'notfound' };
 
 const KINDS: readonly ItemKind[] = ['phrase', 'vocab', 'kanji', 'kana'];
@@ -37,7 +47,10 @@ export function parseHash(hash: string): Route {
     case 'unit':
       return arg ? { name: 'unit', id: arg } : { name: 'notfound' };
     case 'kana':
-      return { name: 'kana', script: arg === 'katakana' ? 'katakana' : 'hiragana' };
+      return {
+        name: 'kana',
+        script: arg === 'katakana' ? 'katakana' : 'hiragana',
+      };
     case 'library': {
       const kind = KINDS.find((k) => k === arg);
       return kind ? { name: 'library', kind } : { name: 'notfound' };
@@ -72,6 +85,30 @@ export function parseHash(hash: string): Route {
       return { name: 'settings' };
     case 'pricing':
       return { name: 'pricing' };
+    case 'build':
+      return { name: 'build' };
+    case 'guide':
+      return { name: 'guide' };
+    case 'course':
+      return { name: 'course' };
+    case 'module':
+      return arg ? { name: 'module', id: arg } : { name: 'notfound' };
+    case 'resources':
+      return { name: 'resources' };
+    case 'atlas':
+      return { name: 'atlas' };
+    case 'deck': {
+      const [type, key] = arg.split('/');
+      const level = asLevelKey(key ?? '');
+      return (type === 'kanji' || type === 'words') && level
+        ? { name: 'deck', type, level }
+        : { name: 'notfound' };
+    }
+    case 'glyph': {
+      const [key, char] = arg.split('/');
+      const level = asLevelKey(key ?? '');
+      return level && char ? { name: 'glyph', level, char } : { name: 'notfound' };
+    }
     default:
       return { name: 'notfound' };
   }
@@ -119,6 +156,22 @@ export function href(route: Route): string {
       return '#/settings';
     case 'pricing':
       return '#/pricing';
+    case 'build':
+      return '#/build';
+    case 'guide':
+      return '#/guide';
+    case 'course':
+      return '#/course';
+    case 'module':
+      return `#/module/${encodeURIComponent(route.id)}`;
+    case 'resources':
+      return '#/resources';
+    case 'atlas':
+      return '#/atlas';
+    case 'deck':
+      return `#/deck/${route.type}/${route.level}`;
+    case 'glyph':
+      return `#/glyph/${route.level}/${encodeURIComponent(route.char)}`;
     case 'notfound':
       return '#/';
   }

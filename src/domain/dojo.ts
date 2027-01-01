@@ -52,7 +52,11 @@ export function buildRound(
       romajiPool.filter((r) => r !== k.romaji),
       random,
     ).slice(0, 3);
-    return { char: k.char, answer: k.romaji, choices: shuffle([k.romaji, ...wrong], random) };
+    return {
+      char: k.char,
+      answer: k.romaji,
+      choices: shuffle([k.romaji, ...wrong], random),
+    };
   });
 }
 

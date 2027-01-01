@@ -92,7 +92,12 @@ describe('app', () => {
           },
         },
         lessons: {},
-        settings: { speechRate: 1, drillMode: 'say', newPerSession: 5, showRomaji: true },
+        settings: {
+          speechRate: 1,
+          drillMode: 'say',
+          newPerSession: 5,
+          showRomaji: true,
+        },
       }),
     );
     go('#/review');
@@ -134,8 +139,12 @@ describe('app', () => {
     go('#/settings');
     const { container } = render(<App />);
     const input = container.querySelector('input[type="file"]') as HTMLInputElement;
-    const file = new File(['{"hello":1}'], 'nope.json', { type: 'application/json' });
-    Object.defineProperty(file, 'text', { value: () => Promise.resolve('{"hello":1}') });
+    const file = new File(['{"hello":1}'], 'nope.json', {
+      type: 'application/json',
+    });
+    Object.defineProperty(file, 'text', {
+      value: () => Promise.resolve('{"hello":1}'),
+    });
     await act(async () => {
       fireEvent.change(input, { target: { files: [file] } });
     });

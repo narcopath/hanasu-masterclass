@@ -91,11 +91,26 @@ describe('storage', () => {
     const parsed = parseProgress({
       version: 1,
       srs: {
-        good: { intervalDays: 1, ease: 2.5, reps: 1, lapses: 0, due: 5, updatedAt: 4 },
+        good: {
+          intervalDays: 1,
+          ease: 2.5,
+          reps: 1,
+          lapses: 0,
+          due: 5,
+          updatedAt: 4,
+        },
         bad: { ease: 'x' },
       },
-      lessons: { ok: { correct: 2, total: 3, at: 1 }, zero: { correct: 1, total: 0, at: 1 } },
-      settings: { speechRate: 9, newPerSession: 0, drillMode: 'nope', showRomaji: false },
+      lessons: {
+        ok: { correct: 2, total: 3, at: 1 },
+        zero: { correct: 1, total: 0, at: 1 },
+      },
+      settings: {
+        speechRate: 9,
+        newPerSession: 0,
+        drillMode: 'nope',
+        showRomaji: false,
+      },
     });
     expect(Object.keys(parsed?.srs ?? {})).toEqual(['good']);
     expect(Object.keys(parsed?.lessons ?? {})).toEqual(['ok']);
@@ -122,9 +137,23 @@ describe('schema migration', () => {
   it('loads a version 1 backup as version 3 with empty activity', () => {
     const v1 = {
       version: 1,
-      srs: { a: { intervalDays: 3, ease: 2.5, reps: 2, lapses: 0, due: 5, updatedAt: 4 } },
+      srs: {
+        a: {
+          intervalDays: 3,
+          ease: 2.5,
+          reps: 2,
+          lapses: 0,
+          due: 5,
+          updatedAt: 4,
+        },
+      },
       lessons: { g01: { correct: 4, total: 4, at: 1 } },
-      settings: { speechRate: 0.8, drillMode: 'hear', newPerSession: 8, showRomaji: false },
+      settings: {
+        speechRate: 0.8,
+        drillMode: 'hear',
+        newPerSession: 8,
+        showRomaji: false,
+      },
     };
     const result = importProgress(JSON.stringify(v1));
     expect(result.ok).toBe(true);
@@ -150,7 +179,10 @@ describe('schema migration', () => {
         'not-a-date': { reviews: 1, fresh: 0, lessons: 0, practice: 0, xp: 1 },
         '2026-12-17': { reviews: -4, fresh: 0, lessons: 0, practice: 0, xp: 1 },
       },
-      dialogues: { ok: { runs: 2, bestClear: 3, total: 4, at: 5 }, bad: { runs: 'x' } },
+      dialogues: {
+        ok: { runs: 2, bestClear: 3, total: 4, at: 5 },
+        bad: { runs: 'x' },
+      },
       settings: { theme: 'dark', dailyGoal: 9000 },
     });
     expect(Object.keys(parsed?.activity ?? {})).toEqual(['2026-12-18']);

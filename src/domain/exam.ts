@@ -95,7 +95,11 @@ export function scoreExam(
   let correct = 0;
   let unanswered = 0;
   questions.forEach((q, i) => {
-    const row = sections.get(q.section) ?? { section: q.section, correct: 0, total: 0 };
+    const row = sections.get(q.section) ?? {
+      section: q.section,
+      correct: 0,
+      total: 0,
+    };
     row.total += 1;
     const given = answers[i] ?? null;
     if (given === null) unanswered += 1;

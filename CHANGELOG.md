@@ -1,5 +1,28 @@
 # Changelog
 
+## 3.0.0
+
+The masterclass.
+
+- **Course** tab: 8 phases and 18 modules from first sounds to fluency, each with an explanation, shadowing lines, tasks and companion resources
+- **Shadowing:** listen, slow down, record yourself, play it back, and run the speaking check
+- **Library:** 2,211 JLPT kanji and 8,030 words from N5 to N1, with pitch accent and example sentences where available, searchable, reviewable with spaced repetition and available offline
+- **Stroke order:** animation, tracing and writing from memory, checked stroke by stroke
+- **Resources** page and data credits
+- Fixed: the 2.3 files had been uploaded into `hanasu-2.3/`, so the app did not build
+- Restored `.gitignore` and `.prettierrc`
+
+## 2.3.0
+
+- Sentence builder: seven patterns, explore and challenge modes, feedback that names the wrong particle or word
+- Mistake notebook for quiz and exam misses; missed review cards return in the same session
+- Role-plays can be run from English only
+- Daily quests with bonus XP, and a per-level readiness figure separate from XP
+- How to study page with sources
+- Program screen shows new, learning and due counts per unit
+- Screens for Review, Speak, Test, Units, Read, Write, Log, Settings and Pricing
+- Progress data gains a `mistakes` field; older backups still load
+
 ## 2.2.0
 
 Quizzes, exams, grammar reference and reading.
