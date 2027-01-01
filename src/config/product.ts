@@ -34,9 +34,9 @@ export const PRODUCT: ProductConfig = {
   name: 'Hanasu',
   licensePublicKey: parsePublicKey(import.meta.env.VITE_LICENSE_PUBLIC_KEY),
   checkoutUrl: String(import.meta.env.VITE_CHECKOUT_URL ?? ''),
-  priceLabel: String(import.meta.env.VITE_PRICE_LABEL ?? '$39'),
+  priceLabel: String(import.meta.env.VITE_PRICE_LABEL || '$39'),
   priceNote: String(
-    import.meta.env.VITE_PRICE_NOTE ?? 'One payment. Lifetime access. Free updates.',
+    import.meta.env.VITE_PRICE_NOTE || 'One payment. Lifetime access. Free updates.',
   ),
   freeUnitIds: ['greetings', 'intro', 'numbers'],
 };

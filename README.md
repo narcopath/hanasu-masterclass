@@ -35,7 +35,7 @@ The data in `public/data` has its own licences, which differ from the code's MIT
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org) 20 or newer.
+You need [Node.js](https://nodejs.org) 22.22.2 or newer (24 recommended).
 
 ```bash
 npm install

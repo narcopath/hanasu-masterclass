@@ -11,6 +11,9 @@ The masterclass.
 - **Resources** page and data credits
 - Fixed: the 2.3 files had been uploaded into `hanasu-2.3/`, so the app did not build
 - Restored `.gitignore` and `.prettierrc`
+- CI, GitHub Pages deploy, Dependabot, `.env.example` and docs/OPERATIONS.md
+- Test tooling upgraded; Node 22.22.2 or newer is now required
+- Fixed: an unset price variable in CI no longer produces an empty price
 
 ## 2.3.0
 

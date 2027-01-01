@@ -6,3 +6,5 @@ coverage/
 .env.local
 tools/*.private.*
 keys/
+license-private-key.json
+licenses-issued.csv
